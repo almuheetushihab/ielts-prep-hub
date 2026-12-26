@@ -2,6 +2,7 @@
 const http=require('http'),fs=require('fs'),path=require('path');
 const PORT=process.env.PORT||3000,HOST=process.env.HOST||'127.0.0.1',PASS=process.env.ADMIN_PASSWORD||'admin123';
 const PUB=path.join(__dirname,'public'),UP=path.join(__dirname,'storage','uploads'),DB=path.join(__dirname,'storage','items.json');
+if(HOST!=='127.0.0.1'&&PASS==='admin123'){console.error('Set ADMIN_PASSWORD before opening to the network.');process.exit(1)}
 fs.mkdirSync(UP,{recursive:true});
 const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css','.pdf':'application/pdf','.mp3':'audio/mpeg','.m4a':'audio/mp4','.wav':'audio/wav','.ogg':'audio/ogg','.mp4':'video/mp4','.webm':'video/webm','.txt':'text/plain; charset=utf-8','.jpg':'image/jpeg','.png':'image/png'};
 const UPLOADABLE=['.pdf','.mp3','.m4a','.wav','.ogg','.mp4','.webm','.txt','.jpg','.png'];
@@ -40,7 +41,12 @@ http.createServer((req,res)=>{
   }
   if(req.method==='POST'&&p==='/api/items'){
    let body='';req.on('data',c=>{body+=c;if(body.length>1e6)req.destroy()});
-   return req.on('end',()=>{try{const b=JSON.parse(body);if(!b.title)throw 0;json(res,200,add({kind:b.kind,category:b.category,title:String(b.title),text:String(b.text||''),url:/^https:\/\//.test(b.url)?b.url:''}))}catch{json(res,400,{error:'bad data'})}});
+   return req.on('end',()=>{try{const b=JSON.parse(body);if(!b.title)throw 0;json(res,200,add({kind:b.kind,category:b.category,title:String(b.title),text:String(b.text||''),ex:String(b.ex||''),url:/^https:\/\//.test(b.url)?b.url:''}))}catch{json(res,400,{error:'bad data'})}});
+  }
+  if(req.method==='GET'&&p==='/api/check')return json(res,200,{ok:true});
+  if(req.method==='PUT'&&p==='/api/items'){
+   let body='';req.on('data',c=>{body+=c;if(body.length>1e6)req.destroy()});
+   return req.on('end',()=>{try{const b=JSON.parse(body),all=read(),x=all.find(i=>i.id===q.get('id'));if(!x||!b.title)throw 0;x.title=String(b.title);x.text=String(b.text||'');x.ex=String(b.ex||'');write(all);json(res,200,x)}catch{json(res,400,{error:'bad data'})}});
   }
   if(req.method==='DELETE'&&p==='/api/items'){
    const all=read(),x=all.find(i=>i.id===q.get('id'));
