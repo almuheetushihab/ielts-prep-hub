@@ -1,11 +1,100 @@
-:root{--bg:#f3f5fb;--card:#fff;--ink:#1b2140;--line:#d5daec;--brand:#3b3fbf;--mark:#ffd84d;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#11132a;--card:#1b1e3c;--ink:#eceefc;--line:#333862;--brand:#a9acff;color-scheme:dark}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Hind Siliguri","Segoe UI",sans-serif}
-a{color:var(--brand)}header{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:10px 16px;background:var(--card);border-bottom:4px solid var(--mark)}
-nav{display:flex;gap:6px;overflow-x:auto;padding:10px 16px;position:sticky;top:0;background:var(--bg)}
-main{max-width:900px;margin:auto;padding:8px 16px 40px}
-button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:44px}
-button{cursor:pointer;white-space:nowrap}.on,.main{background:var(--brand);border-color:var(--brand);color:var(--card)}
-input,select,textarea{width:100%;margin:4px 0 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;overflow-wrap:anywhere}
-audio,video{width:100%}progress{width:100%}
+:root {
+  --bg: #f3f5fb;
+  --card: #fff;
+  --ink: #1b2140;
+  --line: #d5daec;
+  --brand: #3b3fbf;
+  --mark: #ffd84d;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11132a;
+    --card: #1b1e3c;
+    --ink: #eceefc;
+    --line: #333862;
+    --brand: #a9acff;
+    color-scheme: dark;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    17px/1.65 "Hind Siliguri",
+    "Segoe UI",
+    sans-serif;
+}
+a {
+  color: var(--brand);
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 16px;
+  background: var(--card);
+  border-bottom: 4px solid var(--mark);
+}
+nav {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 10px 16px;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+}
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 8px 16px 40px;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 14px;
+  min-height: 44px;
+}
+button {
+  cursor: pointer;
+  white-space: nowrap;
+}
+.on,
+.main {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: var(--card);
+}
+input,
+select,
+textarea {
+  width: 100%;
+  margin: 4px 0 10px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+audio,
+video {
+  width: 100%;
+}
+progress {
+  width: 100%;
+}
